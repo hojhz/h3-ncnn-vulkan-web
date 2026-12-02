@@ -7,7 +7,7 @@
 双击 `启动.bat`，或命令行：
 
 ```bash
-cd /d/ai/h3-webui
+cd /本地路径
 python server.py
 ```
 
