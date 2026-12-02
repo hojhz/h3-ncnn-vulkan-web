@@ -15,11 +15,12 @@ python server.py
 
 ## 需要的东西
 
+- **python环境**
 - **exe**
 - **模型目录**：
 - **输出目录**：
 - **权重临时目录**：
-- 以上都写在 `config.json`，点页面右上角「⚙ 设置」可改。
+- 除环境以外以上都写在 `config.json`，点页面右上角「⚙ 设置」可改。
 
 ## 模型状态
 自行下载
@@ -72,5 +73,5 @@ python server.py
 - `启动.bat` — 一键启动
 - `outputs/` — 输出视频
 - `uploads/` — 上传的参考图
-- 原始项目
+## 原始项目
 https://github.com/nihui/h3-ncnn-vulkan
