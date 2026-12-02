@@ -72,5 +72,5 @@ python server.py
 - `启动.bat` — 一键启动
 - `outputs/` — 输出视频
 - `uploads/` — 上传的参考图
-原始项目
+- 原始项目
 https://github.com/nihui/h3-ncnn-vulkan
