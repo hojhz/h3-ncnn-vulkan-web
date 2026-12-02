@@ -1,6 +1,6 @@
 # h3-webui
 
-`h3-ncnn-vulkan` 的本地网页控制台。零依赖（只用 Python 标准库），把命令行包装成可视化界面。
+`h3-ncnn-vulkan` 的本地网页控制台。零依赖（只用 Python 标准库），把命令行包装成可视化界面。基于nihui/h3-ncnn-vulkan进行开发
 
 ## 启动
 
@@ -15,10 +15,10 @@ python server.py
 
 ## 需要的东西
 
-- **exe**：`D:/h3-ncnn-vulkan/h3-ncnn-vulkan.exe`（已实测 `--help` 可运行，参数对齐）
-- **模型目录**：`D:/h3-ncnn-vulkan/models/h3`
-- **输出目录**：`D:/ai/h3-webui/outputs`
-- **权重临时目录**：`D:/h3-weight-tmp`（`H3_WEIGHT_TMPDIR`）
+- **exe**
+- **模型目录**：
+- **输出目录**：
+- **权重临时目录**：
 - 以上都写在 `config.json`，点页面右上角「⚙ 设置」可改。
 
 ## 模型状态
@@ -26,7 +26,7 @@ python server.py
 - ModelScope（国内快）：https://www.modelscope.cn/models/nihuisyzl/h3-ncnn
 - HuggingFace：https://huggingface.co/nihui-szyl/h3-ncnn/tree/main/h3
 
-**目录层级坑**：官方包是 `h3/` 开头，必须落在 `D:/h3-ncnn-vulkan/models/h3/`（exe 默认 `-m`）。少一层 `models/` 会报 `cannot open .../processor/vocab.txt`。
+**目录层级坑**：官方包是 `h3/` 开头，必须落在 `h3/`（exe 默认 `-m`）。
 
 **权重分页临时目录**：8GB 显存跑全模型时，text encoder / DiT 会把权重分页到磁盘，已在 config.json 设 `weight_tmpdir: D:/h3-weight-tmp`（对应环境变量 `H3_WEIGHT_TMPDIR`），保持 D 盘有 40GB+ 空闲。
 
@@ -36,7 +36,7 @@ python server.py
 |---|---|---|
 | 640×352 | 124 | 3072 MiB |
 | 832×480 | 56 | 2688 MiB |
-| 832×480 | 124 | 4992 MiB ← 推荐 |
+| 832×480 | 124 | 4992 MiB |
 | 832×480 | 243 | 8704 MiB |
 | 1280×736 | 124 | 10240 MiB  |
 
@@ -72,3 +72,5 @@ python server.py
 - `启动.bat` — 一键启动
 - `outputs/` — 输出视频
 - `uploads/` — 上传的参考图
+原始项目
+https://github.com/nihui/h3-ncnn-vulkan
