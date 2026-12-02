@@ -1,0 +1,47 @@
+/* 导演台专用样式，复用 style.css 的基础变量与组件 */
+.director-main{grid-template-columns:300px minmax(380px,1fr) 320px}
+
+/* 项目选择 */
+#projectSelect{flex:1;min-width:0}
+
+/* 分镜时间线 */
+.shot-list{display:flex;flex-direction:column;gap:8px}
+.shot-item{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:9px 10px;cursor:pointer;transition:.15s;position:relative}
+.shot-item:hover{border-color:#3d4657}
+.shot-item.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(108,140,255,.25)}
+.shot-item .si-top{display:flex;align-items:center;gap:8px}
+.shot-item .si-no{width:22px;height:22px;border-radius:6px;background:#2b3140;color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.shot-item .si-name{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-item .si-status{font-size:10px;padding:2px 6px;border-radius:10px;background:#2a2f3a;color:var(--muted)}
+.shot-item .si-status.queued{background:#3a3520;color:var(--warn)}
+.shot-item .si-status.running{background:#1d3a2b;color:var(--ok)}
+.shot-item .si-status.done{background:#1d3a2b;color:var(--ok)}
+.shot-item .si-status.error{background:#3a2020;color:var(--err)}
+.shot-item .si-desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shot-item .si-ops{display:flex;gap:4px;margin-top:7px}
+.shot-item .si-ops .btn{padding:3px 7px;font-size:11px}
+
+/* 编辑器 */
+.empty-state{padding:40px 20px;text-align:center;line-height:1.8}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.editor-actions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.badge-sm{font-size:10px;padding:2px 7px;border-radius:10px;background:#2a2f3a;color:var(--muted)}
+
+/* 队列 */
+.queue-list{display:flex;flex-direction:column;gap:6px}
+.q-item{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 8px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
+.q-item .q-no{color:var(--muted);width:16px;flex:none}
+.q-item .q-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 成片库 */
+.out-list{display:flex;flex-direction:column;gap:8px}
+.out-item video{width:100%;border-radius:8px;background:#000;display:block}
+.out-item .o-info{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}
+.out-item .o-info .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.out-item .o-info a{color:var(--accent);text-decoration:none}
+.out-item .o-info a:hover{text-decoration:underline}
+
+@media(max-width:1100px){
+  .director-main{grid-template-columns:1fr}
+  .director-main .col{max-height:none}
+}

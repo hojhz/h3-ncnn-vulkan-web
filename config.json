@@ -1,0 +1,9 @@
+{
+  "exe": "D:/h3-ncnn-vulkan/h3-ncnn-vulkan.exe",
+  "models": "D:/h3-ncnn-vulkan/models/h3",
+  "output": "D:/ai/h3-webui/outputs",
+  "port": 18751,
+  "ram_budget": 0,
+  "vram_budget": 0,
+  "weight_tmpdir": "D:/h3-weight-tmp"
+}

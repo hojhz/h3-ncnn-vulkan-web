@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导演台 · H3 分镜编排</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/director.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> 导演台 <small>MiniMax-H3 · 分镜编排 / 批量渲染</small></div>
+  <div class="hdr-right">
+    <span id="queueBadge" class="pill">队列空闲</span>
+    <nav class="navswitch">
+      <a href="/">生成台</a>
+      <a href="/director" class="active">导演台</a>
+    </nav>
+  </div>
+</header>
+
+<main class="director-main">
+  <!-- 左：项目 + 时间线 -->
+  <section class="col left">
+    <div class="card">
+      <div class="card-h">项目 <span id="projCount" class="pill">0</span></div>
+      <div class="card-b">
+        <div class="row">
+          <select id="projectSelect"></select>
+          <button class="btn mini" id="btnNewProj" title="新建项目">＋</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn mini ghost" id="btnRenameProj">改名</button>
+          <button class="btn mini ghost" id="btnDeleteProj">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card grow">
+      <div class="card-h">分镜时间线 <button class="btn mini primary" id="btnAddShot">＋ 分镜</button></div>
+      <div class="card-b"><div id="shotList" class="shot-list"><div class="muted">先建一个项目，再加分镜</div></div></div>
+    </div>
+  </section>
+
+  <!-- 中：分镜编辑 + 参数 -->
+  <section class="col mid">
+    <div class="card grow">
+      <div class="card-h">分镜编辑 <span id="shotTitle" class="pill">未选中</span></div>
+      <div class="card-b" id="editor">
+        <div class="empty-state muted">从左侧时间线选一个分镜，编辑它的画面与镜头参数。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：批量队列 + 成片 -->
+  <section class="col right">
+    <div class="card">
+      <div class="card-h">批量渲染队列</div>
+      <div class="card-b">
+        <div class="row wrap">
+          <button class="btn primary" id="btnRenderAll">▶ 全部渲染</button>
+          <button class="btn ghost" id="btnStopAll">■ 停止</button>
+        </div>
+        <div id="queueList" class="queue-list" style="margin-top:10px"><div class="muted">队列空闲</div></div>
+      </div>
+    </div>
+    <div class="card grow">
+      <div class="card-h">成片库 <button class="btn mini ghost" id="btnRefreshOut">刷新</button></div>
+      <div class="card-b"><div id="outList" class="out-list"><div class="muted">还没有成片</div></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="/director.js"></script>
+</body>
+</html>

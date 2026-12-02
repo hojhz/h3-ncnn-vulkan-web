@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>h3-webui · MiniMax-H3 本地控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> h3-webui <small>MiniMax-H3 · ncnn Vulkan 控制台</small></div>
+  <div class="hdr-right">
+    <span id="gpuHint" class="pill">等待检测</span>
+    <nav class="navswitch">
+      <a href="/" class="active">生成台</a>
+      <a href="/director">导演台</a>
+    </nav>
+    <button class="btn ghost" id="btnSettings">⚙ 设置</button>
+  </div>
+</header>
+
+<main>
+  <!-- 左：生成参数 -->
+  <section class="col left">
+    <div class="card">
+      <div class="card-h">生成参数</div>
+      <div class="card-b">
+        <div class="field">
+          <label>模式</label>
+          <div class="tabs" id="modeTabs">
+            <button data-mode="t2va" class="active">文生视频</button>
+            <button data-mode="fl2va">首尾帧</button>
+            <button data-mode="ref2va">多模态参考</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>提示词 <span class="tip">画面 + 声音一起描述，声音写在 overall_soundscape</span></label>
+          <textarea id="prompt" rows="6" placeholder="A red ceramic teapot slowly rotates on a pale oak table in daylight.&#10;overall_soundscape: gentle room tone, soft ceramic clink."></textarea>
+          <div class="row">
+            <button class="btn mini" id="btnTpl">插入结构化模板</button>
+            <span class="counter" id="promptCount">0 字</span>
+          </div>
+        </div>
+
+        <div class="field" id="imgField" hidden>
+          <label>参考图片 <span class="tip">点击选择，自动上传；按顺序即提示词里的顺序</span></label>
+          <div id="imgList" class="thumbs"></div>
+          <input type="file" id="imgInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+          <button class="btn mini" id="btnAddImg">＋ 添加图片</button>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>分辨率</label>
+            <select id="sizePreset">
+              <option value="640,352">640 × 352（最省）</option>
+              <option value="832,480" selected>832 × 480（推荐 8GB）</option>
+              <option value="1024,576">1024 × 576</option>
+              <option value="1280,736">1280 × 736（需 10GB+）</option>
+              <option value="768,768">768 × 768（方）</option>
+              <option value="custom">自定义…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>帧数 <span class="tip">24fps，自动对齐 17n+5</span></label>
+            <input id="frames" type="text" value="124" placeholder="124 或 73,90,107">
+          </div>
+          <div class="field">
+            <label>宽（32 的倍数）</label>
+            <input id="width" type="number" value="832" min="32" max="4096" step="32">
+          </div>
+          <div class="field">
+            <label>高（32 的倍数）</label>
+            <input id="height" type="number" value="480" min="32" max="4096" step="32">
+          </div>
+          <div class="field">
+            <label>调度点数 -l <span class="tip">越小越快</span></label>
+            <input id="steps" type="number" value="50" min="2" max="100">
+          </div>
+          <div class="field">
+            <label>随机种子 -r</label>
+            <div class="row">
+              <input id="seed" type="number" value="42">
+              <button class="btn mini" id="btnDice" title="随机种子">🎲</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>GPU</label>
+            <select id="gpu"><option value="auto">自动</option><option value="0">GPU 0</option><option value="1">GPU 1</option></select>
+          </div>
+          <div class="field">
+            <label>rough 模式 <span class="tip">加速但改变画面/声音</span></label>
+            <select id="rough">
+              <option value="0">0 精确</option>
+              <option value="1">1 复用文本 K/V</option>
+              <option value="2">2 复用文本+参考</option>
+              <option value="3">3 冻结（最快）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>显存预算 MiB <span class="tip">8GB 卡建议 6144，0=自动</span></label>
+            <input id="vram" type="number" value="6144" min="0" step="512">
+          </div>
+          <div class="field">
+            <label>内存预算 MiB <span class="tip">16GB 机器建议 8192，0=自动</span></label>
+            <input id="ram" type="number" value="8192" min="0" step="512">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>输出文件名</label>
+          <input id="outName" type="text" placeholder="留空自动按时间命名">
+        </div>
+        <div class="row wrap">
+          <label class="chk"><input type="checkbox" id="lossless"> 无损 MKV（体积大）</label>
+        </div>
+
+        <div class="row actions">
+          <button class="btn primary" id="btnGen">▶ 生成</button>
+          <button class="btn" id="btnEstimate">估算显存</button>
+          <button class="btn ghost" id="btnStop">■ 停止</button>
+        </div>
+        <div id="errBox" class="err" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 中：日志 -->
+  <section class="col mid">
+    <div class="card grow">
+      <div class="card-h">运行日志 <span id="statusBadge" class="badge">空闲</span></div>
+      <div class="card-b logwrap">
+        <pre id="log" class="log">尚未运行任务。填好参数点「生成」。</pre>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">任务队列</div>
+      <div class="card-b"><div id="jobs" class="jobs"><div class="muted">暂无任务</div></div></div>
+    </div>
+  </section>
+
+  <!-- 右：画廊 -->
+  <section class="col right">
+    <div class="card grow">
+      <div class="card-h">作品画廊 <button class="btn mini ghost" id="btnRefresh">刷新</button></div>
+      <div class="card-b"><div id="gallery" class="gallery"><div class="muted">还没有输出视频</div></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- 设置抽屉 -->
+<div id="settingsMask" class="mask" hidden>
+  <div class="drawer">
+    <div class="card-h">设置 <button class="btn mini ghost" id="btnCloseSettings">✕</button></div>
+    <div class="card-b">
+      <div class="field"><label>h3-ncnn-vulkan.exe 路径</label><input id="cfgExe" type="text"></div>
+      <div class="field"><label>模型目录（-m）</label><input id="cfgModels" type="text"></div>
+      <div class="field"><label>输出目录</label><input id="cfgOutput" type="text"></div>
+      <div class="field"><label>权重临时目录 <span class="tip">H3_WEIGHT_TMPDIR，显存不够时放权重</span></label><input id="cfgTmp" type="text" placeholder="留空则系统默认"></div>
+      <div class="field"><label>端口 <span class="tip">改后需重启服务</span></label><input id="cfgPort" type="number"></div>
+      <div class="row actions"><button class="btn primary" id="btnSaveCfg">保存设置</button></div>
+      <p class="muted small">提示：模型约 128GB（T2VA）。首次使用请先把 models 目录放到 exe 同级，或在上面指定路径。</p>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

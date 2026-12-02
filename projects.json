@@ -1,0 +1,55 @@
+{
+  "projects": [
+    {
+      "id": "9dbeefa029",
+      "name": "未命名项目",
+      "shots": [
+        {
+          "id": "83e34db067",
+          "name": "分镜 1",
+          "prompt": "integrated_multimodal_description: [Shot] 描述主体、动作、镜头、光线。\noverall_soundscape: 环境音、动作音。\nnon_diegetic_music: None.",
+          "params": {
+            "mode": "t2va",
+            "width": 640,
+            "height": 352,
+            "frames": "56",
+            "steps": 17,
+            "seed": 42,
+            "gpu": "auto",
+            "rough_mode": 0,
+            "ram_budget": 8192,
+            "vram_budget": 6144,
+            "lossless": false,
+            "inherit_last": false
+          },
+          "status": "pending",
+          "created": 1796125503.5966227
+        },
+        {
+          "id": "208b5e89cf",
+          "name": "分镜 2",
+          "prompt": "integrated_multimodal_description: [Shot] 描述主体、动作、镜头、光线。\noverall_soundscape: 环境音、动作音。\nnon_diegetic_music: None.",
+          "params": {
+            "mode": "fl2va",
+            "width": 640,
+            "height": 352,
+            "frames": "56",
+            "steps": 17,
+            "seed": 42,
+            "gpu": "auto",
+            "rough_mode": 0,
+            "ram_budget": 8192,
+            "vram_budget": 6144,
+            "lossless": false,
+            "images": [],
+            "inherit_last": true
+          },
+          "status": "pending",
+          "created": 1796125505.5245137
+        }
+      ],
+      "created": 1796122924.215203
+    }
+  ],
+  "active": "9dbeefa029"
+}
